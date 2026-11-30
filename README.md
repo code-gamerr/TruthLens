@@ -18,13 +18,19 @@
 
 ### ⚠️ Important Notes
 
-**Deepfake Detection Demo:** The deepfake detection feature currently uses simulated results for UI/UX demonstration purposes only. It does NOT perform real deepfake analysis. For production deployment, integrate with actual deepfake detection services such as Sensity AI, Microsoft Video Authenticator, Intel FakeCatcher, or similar verified tools.
+**Deepfake Detection:** 
+- **Real Detection Available:** Set `HF_API_TOKEN` environment variable to use Hugging Face's `dima806/deepfake_vs_real_image_detection` model (Vision Transformer for image analysis)
+- **Demo Fallback:** When `HF_API_TOKEN` is not configured, the feature uses simulated results for UI/UX demonstration
+- **Image-based:** Currently analyzes images; video analysis would require frame extraction
+- **Get HF Token:** Free at https://huggingface.co/settings/tokens
 
 **Security:** This application includes security best practices:
 - JWT authentication with required environment variable configuration (fails closed if not set)
-- No hardcoded secrets or API keys
+- No hardcoded secrets or API keys in HEAD commit
+- **Git History Disclosure:** Partial OpenAI key remains in git history (commit `e5546f6` and earlier) - removed from HEAD, owner rotating key
 - Dependency vulnerability scanning
 - Automated CI/CD security checks with GitHub Actions
+- See `SECURITY.md` for complete disclosure
 
 ## 🚀 Features
 
@@ -261,18 +267,19 @@ The system uses multiple indicators to verify news authenticity:
 - Language analysis for sensationalism
 - Citation verification
 
-### Deepfake Analysis (Demo UI)
-⚠️ **Note:** The current implementation is a demonstration UI with simulated results. The video analysis interface includes:
-- Facial inconsistency indicators (simulated)
-- Audio-visual synchronization metrics (simulated)
-- Temporal anomaly indicators (simulated)
-- Educational content and reporting workflow
+### Deepfake Analysis
+Real deepfake detection using Hugging Face Vision Transformer model:
+- **Real Detection:** Set `HF_API_TOKEN` to use `dima806/deepfake_vs_real_image_detection` (ViT-based, 4.1K downloads)
+- **Image Analysis:** Upload images for AI-powered authenticity detection
+- **Demo Fallback:** Simulated results when HF token not configured (clearly labeled)
+- **Educational Content:** Links to verified educational resources
+- **Government Reporting:** Direct integration with cybercrime reporting portal
 
-**For production use,** integrate with real deepfake detection APIs such as:
-- Sensity AI
-- Microsoft Video Authenticator
-- Intel FakeCatcher
-- Other verified deepfake detection services
+**How it works:**
+1. Upload image or video frame
+2. If `HF_API_TOKEN` set: Real analysis via Hugging Face Inference API
+3. If not set: Demo mode with clear warning labels
+4. Results saved to database with detection method noted
 
 ### Trust Score Algorithm
 Sources are scored based on:

@@ -172,20 +172,24 @@ export default function DeepfakeReports() {
 
   return (
     <div className="space-y-4 sm:space-y-6 p-4 sm:p-6">
-      {/* Demo Warning Banner */}
-      <div className="bg-gradient-to-r from-amber-100 to-orange-100 dark:from-amber-900/30 dark:to-orange-900/30 border-2 border-amber-500 dark:border-amber-600 rounded-xl p-4 sm:p-6 animate-fade-in shadow-lg">
+      {/* Real Detection / Demo Warning Banner */}
+      <div className="bg-gradient-to-r from-blue-100 to-cyan-100 dark:from-blue-900/30 dark:to-cyan-900/30 border-2 border-blue-500 dark:border-blue-600 rounded-xl p-4 sm:p-6 animate-fade-in shadow-lg">
         <div className="flex items-start gap-3">
-          <AlertTriangle className="w-6 h-6 sm:w-8 sm:h-8 text-amber-700 dark:text-amber-500 flex-shrink-0 mt-1" />
+          <Shield className="w-6 h-6 sm:w-8 sm:h-8 text-blue-700 dark:text-blue-500 flex-shrink-0 mt-1" />
           <div className="flex-1">
-            <h3 className="text-lg sm:text-xl font-bold text-amber-900 dark:text-amber-300 mb-2">
-              ⚠️ Demo Mode - Educational Purposes Only
+            <h3 className="text-lg sm:text-xl font-bold text-blue-900 dark:text-blue-300 mb-2">
+              🔍 AI-Powered Deepfake Detection
             </h3>
-            <p className="text-sm sm:text-base text-amber-800 dark:text-amber-400 leading-relaxed">
-              <strong>This deepfake detection feature uses simulated results for demonstration and UI/UX purposes only.</strong> 
-              {' '}The analysis does NOT perform real deepfake detection. For production deployment, integrate with actual deepfake detection services 
-              such as Sensity AI, Microsoft Video Authenticator, Intel FakeCatcher, or similar verified tools. 
-              Do not rely on these results for any real-world decision making.
+            <p className="text-sm sm:text-base text-blue-800 dark:text-blue-400 leading-relaxed mb-2">
+              <strong>Real detection available!</strong> This feature uses Hugging Face's Vision Transformer model 
+              (<code className="bg-blue-200 dark:bg-blue-800 px-1 rounded">dima806/deepfake_vs_real_image_detection</code>) 
+              for authentic deepfake analysis when configured.
             </p>
+            <div className="text-xs sm:text-sm text-blue-700 dark:text-blue-500">
+              <strong>Current Mode:</strong> {result?.isDemoMode === false ? '✅ Real Detection (HF API)' : '⚠️ Demo Mode (HF_API_TOKEN not configured)'}
+              {' | '}
+              <strong>Analysis Type:</strong> Image-based (upload image or video frame)
+            </div>
           </div>
         </div>
       </div>
