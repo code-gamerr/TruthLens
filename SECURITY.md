@@ -21,17 +21,31 @@
 - The exposed key has been or is being rotated by the owner
 - For future commits, ensure no secrets are committed using pre-commit hooks and secret scanning
 
-### Remaining Vulnerabilities
+### Remaining Vulnerabilities (Dev Dependencies Only)
 
-#### Server Dependencies (Low Risk)
-- **Package:** nodemon → minimatch
-- **Severity:** Moderate (DoS via globparts amplification)
-- **CVE:** GHSA-g3hv-75wg-m249
-- **Impact:** Development dependency only, not in production
-- **Status:** Allowlisted - no upstream fix available in nodemon yet
+#### 1. Jest Testing Framework Dependencies (19 moderate)
+- **Packages:** glob, minimatch (via Jest 30.x and nodemon)
+- **Severity:** Moderate (DoS via globparts amplification, AbortSignal bypass)
+- **CVEs:** GHSA-g3hv-75wg-m249, GHSA-3g3m-2fjr-6pw4
+- **Impact:** Development/testing dependencies only, not in production
+- **Status:** Allowlisted - waiting for stable Jest release
+
+**Affected Dependencies:**
+- `glob` 9.0.0 - 13.0.7 (via Jest 30.x alpha)
+- `minimatch` 7.0.0 - 11.0.0 (via glob and nodemon)
+- Jest 30.x (alpha) testing framework
+- nodemon (dev server)
 
 **Reason for Allowlist:**
-This is a dev-only dependency used for local development hot-reloading. The DoS vulnerability requires specially crafted glob patterns that would not occur in normal development workflows. Production builds do not include this dependency.
+1. **Dev-only scope**: These packages are used exclusively for testing and development. Production builds (`npm ci --omit=dev`) do not include them.
+2. **Low real-world risk**: The DoS vulnerabilities require:
+   - Specially crafted glob patterns (not user input)
+   - Control over filesystem traversal patterns (testing scenarios only)
+   - Local development environment access
+3. **No upstream fix available**: Jest 30.x is in alpha; stable Jest 29.7.0 would require downgrading and losing ES module support needed for our test suite.
+4. **Mitigation**: Production deployments use `--omit=dev` flag, excluding all dev dependencies.
+
+**Monitoring:** We will upgrade to stable Jest releases when available, which should resolve these transitive dependencies.
 
 ---
 
