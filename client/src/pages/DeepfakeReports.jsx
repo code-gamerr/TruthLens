@@ -172,6 +172,24 @@ export default function DeepfakeReports() {
 
   return (
     <div className="space-y-4 sm:space-y-6 p-4 sm:p-6">
+      {/* Demo Warning Banner */}
+      <div className="bg-gradient-to-r from-amber-100 to-orange-100 dark:from-amber-900/30 dark:to-orange-900/30 border-2 border-amber-500 dark:border-amber-600 rounded-xl p-4 sm:p-6 animate-fade-in shadow-lg">
+        <div className="flex items-start gap-3">
+          <AlertTriangle className="w-6 h-6 sm:w-8 sm:h-8 text-amber-700 dark:text-amber-500 flex-shrink-0 mt-1" />
+          <div className="flex-1">
+            <h3 className="text-lg sm:text-xl font-bold text-amber-900 dark:text-amber-300 mb-2">
+              ⚠️ Demo Mode - Educational Purposes Only
+            </h3>
+            <p className="text-sm sm:text-base text-amber-800 dark:text-amber-400 leading-relaxed">
+              <strong>This deepfake detection feature uses simulated results for demonstration and UI/UX purposes only.</strong> 
+              {' '}The analysis does NOT perform real deepfake detection. For production deployment, integrate with actual deepfake detection services 
+              such as Sensity AI, Microsoft Video Authenticator, Intel FakeCatcher, or similar verified tools. 
+              Do not rely on these results for any real-world decision making.
+            </p>
+          </div>
+        </div>
+      </div>
+
       {/* Header */}
       <div className="space-y-2 animate-fade-in">
         <h1 className="text-2xl sm:text-3xl lg:text-4xl font-bold text-gray-800 dark:text-gray-100">Deepfake Detection</h1>

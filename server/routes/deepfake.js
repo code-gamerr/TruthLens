@@ -17,11 +17,17 @@ const storage = multer.diskStorage({
 const upload = multer({ storage });
 
 // Analyze video for deepfakes
+// NOTE: This is a DEMO feature with simulated results for UI demonstration purposes only.
+// For production use, integrate a real deepfake detection service like:
+// - Sensity AI, Microsoft Video Authenticator, Intel FakeCatcher, or similar
 router.post('/analyze', upload.single('video'), async (req, res) => {
   try {
     const file = req.file;
 
-    // Simulate AI analysis (replace with actual deepfake detection API)
+    // ⚠️ DEMO MODE: These are simulated results for demonstration purposes only
+    // This does NOT perform real deepfake detection
+    console.warn('⚠️  DEEPFAKE DETECTION DEMO MODE: Returning simulated results. Not for production use.');
+    
     const isDeepfake = Math.random() > 0.5;
     const confidence = Math.floor(Math.random() * 20) + 80;
 
@@ -37,7 +43,7 @@ router.post('/analyze', upload.single('video'), async (req, res) => {
         temporalAnomalies: Math.floor(Math.random() * 12) + 8,
       },
       isDeepfake,
-      reportedBy: 'AI Detection',
+      reportedBy: 'AI Detection (DEMO)',
       action: isDeepfake ? 'Reported to authorities' : 'No action needed',
     };
 
@@ -48,6 +54,8 @@ router.post('/analyze', upload.single('video'), async (req, res) => {
       isDeepfake,
       confidence,
       indicators: deepfakeData.indicators,
+      isDemoMode: true, // Flag to indicate this is simulated data
+      demoWarning: '⚠️ DEMO MODE: These results are simulated for demonstration purposes only and do not represent real deepfake analysis.',
       recommendation: isDeepfake
         ? 'This video shows signs of manipulation. Report to authorities.'
         : 'No significant signs of manipulation detected.',

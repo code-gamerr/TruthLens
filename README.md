@@ -9,12 +9,22 @@
 
 **TruthLens** is a comprehensive full-stack dashboard for real-time misinformation detection and digital literacy promotion. Built for the theme of "Misinformation & Digital Literacy," this platform provides:
 
-- ✅ Real-time AI-powered fake news detection
-- 🎭 Deepfake video analysis and reporting
+- ✅ Real-time AI-powered fake news detection (OpenAI GPT-3.5 integration)
+- 🎭 Deepfake video analysis UI (⚠️ Demo feature - see note below)
 - 📊 Visual analytics and trend insights
 - 🤝 Trust Index scoring for news sources
 - 🎓 Gamified awareness training with badges
 - 🌍 Regional misinformation heatmaps
+
+### ⚠️ Important Notes
+
+**Deepfake Detection Demo:** The deepfake detection feature currently uses simulated results for UI/UX demonstration purposes only. It does NOT perform real deepfake analysis. For production deployment, integrate with actual deepfake detection services such as Sensity AI, Microsoft Video Authenticator, Intel FakeCatcher, or similar verified tools.
+
+**Security:** This application includes security best practices:
+- JWT authentication with required environment variable configuration (fails closed if not set)
+- No hardcoded secrets or API keys
+- Dependency vulnerability scanning
+- Automated CI/CD security checks with GitHub Actions
 
 ## 🚀 Features
 
@@ -122,11 +132,21 @@ PORT=5000
 MONGODB_URI=mongodb://localhost:27017/truthlens
 NODE_ENV=development
 
+# REQUIRED: JWT Secret for authentication (generate with: openssl rand -base64 32)
+JWT_SECRET=your_secure_random_jwt_secret_here
+
 # Add your API keys
 NEWS_API_KEY=your_news_api_key
 OPENAI_API_KEY=your_openai_api_key
-DEEPFAKE_API_KEY=your_deepfake_api_key
 ```
+
+**CRITICAL:** The `JWT_SECRET` environment variable is required. The application will fail to start authentication endpoints if it is not set. Generate a secure secret with:
+
+```bash
+openssl rand -base64 32
+```
+
+Never use a weak or default secret in production.
 
 ### Step 4: Start MongoDB
 ```bash
@@ -241,13 +261,18 @@ The system uses multiple indicators to verify news authenticity:
 - Language analysis for sensationalism
 - Citation verification
 
-### Deepfake Analysis
-Video analysis includes:
-- Facial inconsistency detection
-- Audio-visual synchronization checking
-- Temporal anomaly identification
-- Frame-by-frame analysis
-- Metadata verification
+### Deepfake Analysis (Demo UI)
+⚠️ **Note:** The current implementation is a demonstration UI with simulated results. The video analysis interface includes:
+- Facial inconsistency indicators (simulated)
+- Audio-visual synchronization metrics (simulated)
+- Temporal anomaly indicators (simulated)
+- Educational content and reporting workflow
+
+**For production use,** integrate with real deepfake detection APIs such as:
+- Sensity AI
+- Microsoft Video Authenticator
+- Intel FakeCatcher
+- Other verified deepfake detection services
 
 ### Trust Score Algorithm
 Sources are scored based on:
@@ -282,6 +307,7 @@ Sources are scored based on:
 
 ## 🚧 Future Enhancements
 
+- [ ] Real deepfake detection integration (Sensity AI, Microsoft Video Authenticator, etc.)
 - [ ] Browser extension for on-the-fly verification
 - [ ] Mobile app (React Native)
 - [ ] Multi-language support
@@ -290,6 +316,38 @@ Sources are scored based on:
 - [ ] Integration with fact-checking organizations
 - [ ] Real-time social media monitoring
 - [ ] API for third-party integration
+
+## 🧪 Testing
+
+The project includes automated tests for security and functionality:
+
+```bash
+# Run server tests
+cd server
+npm test
+
+# Run tests with coverage
+npm run test:coverage
+```
+
+## 🔒 Security
+
+- **Authentication:** JWT-based authentication with required environment variable configuration
+- **Secret Management:** No hardcoded secrets; all sensitive values via environment variables
+- **Dependency Scanning:** Automated npm audit in CI/CD pipeline
+- **Secret Scanning:** Gitleaks integration in GitHub Actions
+- **Security Headers:** Automated security best practices checks
+
+## 🚀 CI/CD
+
+GitHub Actions workflow includes:
+- Security scanning (Gitleaks)
+- Dependency vulnerability audits
+- Automated tests
+- Build verification
+- Code quality checks
+
+The CI pipeline runs on every push and pull request to ensure code quality and security.
 
 ## 🤝 Contributing
 
