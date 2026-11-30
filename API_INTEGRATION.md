@@ -90,9 +90,15 @@ TruthLens Dashboard now uses **real AI-powered verification** with OpenAI GPT-3.
 
 In `server/.env`:
 ```env
-OPENAI_API_KEY=sk-proj-fBo3BHikvt2co_3gufFgrjto1ailt4LX...
-NEWS_API_KEY=7a4c010fb69443c49f0fce1de01479f4
+OPENAI_API_KEY=your_openai_api_key_here
+NEWS_API_KEY=your_news_api_key_here
+JWT_SECRET=your_secure_random_jwt_secret_here
 ```
+
+**IMPORTANT:** Never commit real API keys. Get your keys from:
+- OpenAI: https://platform.openai.com/api-keys
+- News API: https://newsapi.org/account
+- JWT_SECRET: Generate with `openssl rand -base64 32`
 
 ### Security Notes:
 - ✅ `.env` is in `.gitignore` (secrets won't be committed)

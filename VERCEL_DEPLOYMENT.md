@@ -30,11 +30,13 @@
    Add these in Vercel Dashboard:
    ```
    MONGODB_URI=mongodb+srv://your-mongodb-atlas-uri
-   JWT_SECRET=your-secret-key-change-in-production
-   OPENAI_API_KEY=sk-proj-your-key
-   NEWS_API_KEY=your-news-api-key
+   JWT_SECRET=your-secure-jwt-secret-here
+   OPENAI_API_KEY=your-openai-api-key-here
+   NEWS_API_KEY=your-news-api-key-here
    NODE_ENV=production
    ```
+   
+   **IMPORTANT:** Generate a secure JWT_SECRET with: `openssl rand -base64 32`
 
 5. **Deploy**
    - Click "Deploy"

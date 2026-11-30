@@ -172,6 +172,28 @@ export default function DeepfakeReports() {
 
   return (
     <div className="space-y-4 sm:space-y-6 p-4 sm:p-6">
+      {/* Real Detection / Demo Warning Banner */}
+      <div className="bg-gradient-to-r from-blue-100 to-cyan-100 dark:from-blue-900/30 dark:to-cyan-900/30 border-2 border-blue-500 dark:border-blue-600 rounded-xl p-4 sm:p-6 animate-fade-in shadow-lg">
+        <div className="flex items-start gap-3">
+          <Shield className="w-6 h-6 sm:w-8 sm:h-8 text-blue-700 dark:text-blue-500 flex-shrink-0 mt-1" />
+          <div className="flex-1">
+            <h3 className="text-lg sm:text-xl font-bold text-blue-900 dark:text-blue-300 mb-2">
+              🔍 AI-Powered Deepfake Detection
+            </h3>
+            <p className="text-sm sm:text-base text-blue-800 dark:text-blue-400 leading-relaxed mb-2">
+              <strong>Real detection available!</strong> This feature uses Hugging Face's Vision Transformer model 
+              (<code className="bg-blue-200 dark:bg-blue-800 px-1 rounded">dima806/deepfake_vs_real_image_detection</code>) 
+              for authentic deepfake analysis when configured.
+            </p>
+            <div className="text-xs sm:text-sm text-blue-700 dark:text-blue-500">
+              <strong>Current Mode:</strong> {result?.isDemoMode === false ? '✅ Real Detection (HF API)' : '⚠️ Demo Mode (HF_API_TOKEN not configured)'}
+              {' | '}
+              <strong>Analysis Type:</strong> Image-based (upload image or video frame)
+            </div>
+          </div>
+        </div>
+      </div>
+
       {/* Header */}
       <div className="space-y-2 animate-fade-in">
         <h1 className="text-2xl sm:text-3xl lg:text-4xl font-bold text-gray-800 dark:text-gray-100">Deepfake Detection</h1>
